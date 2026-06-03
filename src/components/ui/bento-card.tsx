@@ -21,30 +21,69 @@ export function BentoCard({
   onClick,
 }: BentoCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      whileHover={{ scale: 1.02 }}
-      transition={{ duration: 0.3 }}
+    <motion.article
+      initial={{
+        opacity: 0,
+        y: 15,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
+      whileHover={{
+        scale: 1.02,
+        y: -2,
+      }}
+      transition={{
+        type: "spring",
+        stiffness: 300,
+        damping: 20,
+      }}
       onClick={onClick}
-      className={`relative rounded-xl bg-slate-800/50 border border-slate-700 p-6 backdrop-blur-xl hover:border-slate-600 transition-all cursor-pointer group overflow-hidden ${className}`}
+      className={`
+        group
+        relative
+        overflow-hidden
+        rounded-3xl
+        border
+        border-slate-800
+        bg-slate-900/80
+        backdrop-blur-xl
+        p-6
+        ${className}
+      `}
     >
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+      {/* Mesh Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-cyan-500/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+      {/* Glow Border */}
+      <div className="absolute inset-0 rounded-3xl ring-1 ring-transparent transition-all duration-300 group-hover:ring-blue-500/30" />
 
       <div className="relative z-10">
-        <div className="flex items-start justify-between mb-4">
-          {icon && <div className="text-3xl">{icon}</div>}
-        </div>
-
-        <h3 className="text-lg font-bold text-white mb-2">{title}</h3>
-
-        {description && (
-          <p className="text-sm text-slate-400 mb-4">{description}</p>
+        {icon && (
+          <div className="mb-4 text-3xl">
+            {icon}
+          </div>
         )}
 
-        {children}
+        <header>
+          <h3 className="text-lg font-bold text-white">
+            {title}
+          </h3>
+
+          {description && (
+            <p className="mt-2 text-sm text-slate-400">
+              {description}
+            </p>
+          )}
+        </header>
+
+        {children && (
+          <section className="mt-4">
+            {children}
+          </section>
+        )}
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
