@@ -4,6 +4,8 @@ import CourseGrid from "@/components/dashboard/course-grid";
 import ActivityTile from "@/components/dashboard/activity-tile";
 import { supabase } from "@/lib/supabase";
 
+export const dynamic = "force-dynamic";
+
 interface Course {
   id: string;
   title: string;
